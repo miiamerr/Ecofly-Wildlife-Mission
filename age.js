@@ -1,39 +1,30 @@
 function checkAge() {
+    // Get input fields and message
+    const nameInput = document.getElementById("name");
+    const ageInput = document.getElementById("age");
+    const message = document.getElementById("message");
 
-    // Get name
-    let name = document.getElementById("name").value.trim();
-
-    // Get age
-    let age = document.getElementById("age").value;
-
-    // Get message
-    let message = document.getElementById("message");
+    const name = nameInput.value.trim();
+    const rawAge = ageInput.value.trim();
+    const age = Number(rawAge);
 
     // Check empty name
     if (name === "") {
         message.textContent = "Please enter your name.";
+        return;
     }
 
-    // Check invalid age
-    else if (age === "" || Number(age) < 0 ||
-        !Number.isInteger(Number(age))) {
+    // Check valid age
+    if (rawAge === "" || Number.isNaN(age) || !Number.isInteger(age) || age <= 0) {
         message.textContent = "Please enter a valid age.";
+        return;
     }
 
     // Check age limit
-    else if (Number(age) >= 12) {
-
-        // Save player name
+    if (age >= 12) {
         sessionStorage.setItem("playerName", name);
-
-        // Go to game
-        window.location.href = "index.html";
-    }
-
-    // Under 12
-    else {
+        window.location.href = "game.html";
+    } else {
         message.textContent = "You must be at least 12 years old.";
     }
 }
-
-
