@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,9 +19,22 @@
     <h2>OUT OF FUEL</h2>
 
     <div class="score-info">
-        <p><strong>Scores:</strong></p>
-        <p><strong>Fuel:</strong></p>
-        <p><strong>Rescued:</strong></p>
+        <p>
+            <strong>Scores:</strong>
+            <span id="score">0</span>
+        </p>
+
+        <p>
+            <strong>Fuel:</strong>
+            <span id="fuel">0</span>
+            (<span id="fuel-percent">0</span>%)
+        </p>
+
+        <p>
+            <strong>Rescued:</strong>
+            <span id="rescued">0</span> / 12
+            (<span id="rescued-percent">0</span>%)
+        </p>
     </div>
 
     <div class="buttons">
@@ -30,8 +44,11 @@
 
 </main>
 
+<script src="../score.js"></script>
+
 </body>
 </html>
+
 
 
 
