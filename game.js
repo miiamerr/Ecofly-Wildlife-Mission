@@ -1,7 +1,9 @@
-"use script";
-
 let animalsRescued = 0;
 let answered = false;
+
+// Wrong answer limit
+let wrongAnswer = 0;
+const MAX_WRONG_ANSWER = 6;
 
 function rescuedAnimal () {
     animalsRescued++;
@@ -281,10 +283,10 @@ optionButtons.forEach(button => {
         if (answered) {
             return;
         }
+
         if (!currentDestination) {
             return;
         }
-        
         answered = true;
 
         const selectedAnswer = this.dataset.choice;
@@ -298,8 +300,10 @@ optionButtons.forEach(button => {
             rescuedAnimal();
 
         } else {
+            
+            wrongAnswer++;
 
-            feedback.textContent = "Incorrect answer!";
+            feedback.textContent = "Incorrect answer!: " + wrongAnswer + "/" + MAX_WRONG_ANSWER;
             feedback.style.color = "red";
 
         }
@@ -309,15 +313,25 @@ optionButtons.forEach(button => {
             button.disabled = true;
         });
 
-        if (animalsRescued >= 6) {
-
-            endMission(true);
-
-        } else if (fuel <= 0) {
+        if (wrongAnswer >= MAX_WRONG_ANSWER) {
 
             endMission(false);
+            return; 
+
+        } 
+        if (animalsRescued >= 6) {
+            
+            endMission(true);
+            return;
         }
-    });
+
+        if (fuel <= 0) {
+
+            endMission(false);
+            return;
+        }
+
+});
 
 });
 
@@ -326,13 +340,14 @@ function endMission(missionCompleted) {
 
     sessionStorage.setItem("finalFuel", fuel);
     sessionStorage.setItem("finalAnimals", animalsRescued);
+
     if (missionCompleted) {
 
-    window.location.href = "mission_complete.html";
+    window.location.href = "/mission_complete";
 
 } else {
 
-    window.location.href = "mission-failed.html";
+    window.location.href = "/mission_failed.html";
 
 }
 }
