@@ -1,3 +1,5 @@
+"use script";
+
 let animalsRescued = 0;
 let answered = false;
 
@@ -7,11 +9,12 @@ function rescuedAnimal () {
 
 // One question per destination with four answer options
 const destinations = {
-    madagaskar: {
+    madagascar: {
         question: "Which of the following everyday structures is most effective at protecting the endangered fossa found in Madagaskar from the wrath of local people?", 
+        image: "images/fossa.jpg",
         options: {
             A: "Higher fences around game plots",
-            B: "Predstor-proof chicken coops",
+            B: "Predator-proof chicken coops",
             C: "Protective shelters for water buffalo",
             D: "Netting around fruit trees"  
         },
@@ -21,6 +24,7 @@ const destinations = {
 
      tanzania: {
         question: "What is the primary reason why the black rhinoceros is critically endangered?", 
+        image: "images/suippohuulisarvikuono.jpg",
         options: {
             A: "Drought caused by climate change",
             B: "An increase in the number of natural predators, such as lions",
@@ -33,6 +37,7 @@ const destinations = {
     
       kenya: {
         question: "Which of the following is NOT a significant reason why the African wild dog is endangered?", 
+        image: "images/hyeenakoira.jpg",
         options: {
             A: "Diseases transmitted by domestic dogs, such as distemper",
             B: "Habitat fragmantation due to agriculture",
@@ -45,6 +50,7 @@ const destinations = {
 
       dr_congo: {
         question: "What is the primary reason why the bonobo is an endangered species?", 
+        image: "images/bonobo.jpg",
         options: {
             A: "Climate change has frozen their habitats",
             B: "Poaching (for food) and the logging of rainforests",
@@ -57,6 +63,7 @@ const destinations = {
 
       south_africa: {
         question: "What is currently a significant threat to the survival of African penguins?", 
+        image: "images/afrikanpingviini.jpg",
         options: {
             A: "Large scale collection of guano (bird droppings) from breeding islands",
             B: "The annual winter freezing of the South African coast due to climate change",
@@ -69,6 +76,7 @@ const destinations = {
 
      namibia: {
         question: "Which of the following best describes the typical defense mechanism used by the ground pangolin—found in Namibia—when it encounters a threat?", 
+        image: "images/muurahaiskäpy.jpg",
         options: {
             A: "It rolls into a tight, scaly ball to protect its soft underbelly and can lash out with its sharp tail.",
             B: "It spits a potent, skin-irritating acid at the attacker and climbs to safety in the treetops.",
@@ -81,6 +89,7 @@ const destinations = {
 
      ethiopia: {
         question: "Which of the following is a key factor in the decline and endangerment of gelada populations in the Ethiopian Highlands?", 
+        image: "images/tselada.jpg",
         options: {
             A: "Intensive hunting for the ivory and exotic skin trade.",
             B: "Rising sea levels, which have submerged their low-lying coastal habitats.",
@@ -93,6 +102,7 @@ const destinations = {
 
      sudan: {
         question: "What is a significant reason why the Nubian giraffe is currently classified as critically endangered?", 
+        image: "images/nubiankirahvi.jpg",
         options: {
             A: "Habitat loss and fragmentation due to agriculture and human settlement, as well as illegal poaching.",
             B: "Climate change and the resulting prolonged droughts, which have depleted the giraffes' primary food sources.",
@@ -105,6 +115,7 @@ const destinations = {
 
      somalia: {
         question: "What is the primary reason why the native and critically endangered Djibouti Francolin is at risk of extinction?", 
+        image: "images/Djiboutinfrankoliini.jpg",
         options: {
             A: "Large-scale industrial fishing and proximity to the sea causing a food shortage.",
             B: "The loss and degradation of mountain forests due to overgrazing, the collection of firewood, and climate change.",
@@ -117,6 +128,7 @@ const destinations = {
 
      morocco: {
         question: "What is one of the greatest threats to the survival of the Mediterranean monk seal?", 
+        image: "images/munkkihylje.jpg",
         options: {
             A: "Starvation resulting from a loss of plankton caused by global warming.",
             B: "Escaped domestic dogs that prey on seal pups on open beaches.",
@@ -129,6 +141,7 @@ const destinations = {
 
      seychelles: {
         question: "According to the International Union for Conservation of Nature (IUCN) Red List, what is the conservation status of the Seychelles sheath-tailed bat?", 
+        image: "images/seychellinvirkkulepakko.jpg",
         options: {
             A: "Near Thretened",
             B: "Critically Endangered",
@@ -141,6 +154,7 @@ const destinations = {
 
      zimbabwe: {
         question: "Which of the following is a key reason why the Lappet-faced Vulture is classified as critically endangered?", 
+        image: "images/suomukorppikotka.jpg",
         options: {
             A: "Consumption of poisoned carcasses (e.g., poisons used to eliminate predators), poaching, and a slow reproductive rate",
             B: "An excessively rapid reproductive rate, leading to the overexploitation of nesting areas and a shortage of food",
@@ -171,8 +185,8 @@ pins.forEach(pin => {
 
     pin.addEventListener("click", function() {
 
-        const destinationName = selectedDestination.replace("-", "_");
-
+        const destinationName = this.dataset.destination.replace("-", "_");
+        console.log("Selected destinations:",destinationName);
         travelToDestination(destinationName);
 
     });
@@ -234,6 +248,16 @@ function travelToDestination(destinationName) {
 
     // Display question
     questionElement.textContent = destination.question;
+
+    // Display question image
+    const image = document.getElementById("animal-img");
+
+    if (destination.image) {
+        image.src = destination.image;
+        image.style.display = "block";
+    } else {
+        image.style.display = "none";
+    }   
 
     // Display answers
     optionButtons.forEach(button => {
