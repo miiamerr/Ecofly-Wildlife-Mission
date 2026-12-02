@@ -119,6 +119,19 @@ meter {
     background-color: #4D2A00;
 }
 
+.option.correct,
+.option.correct:hover{
+    background-color: #2E8B57;
+    color: #FFFFFF;
+}
+
+.option.wrong,
+.option.wrong:hover{
+    background-color: #C93B2B;
+    color: #FFFFFF;
+}
+
+
 #feedback {
     min-height: 20px;
     margin: 12px 0 0 0;
