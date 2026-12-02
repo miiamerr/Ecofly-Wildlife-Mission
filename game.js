@@ -191,14 +191,14 @@ pins.forEach(pin => {
 
         const destinationName = this.dataset.destination.replace("-", "_");
         console.log("Selected destinations:",destinationName);
-        travelToDestination(destinationName);
+        travelToDestination(destinationName, pin);
 
     });
 
 });
 
 
-function travelToDestination(destinationName) {
+function travelToDestination(destinationName, button) {
 
     const destination = destinations[destinationName];
 
@@ -218,10 +218,12 @@ function travelToDestination(destinationName) {
         feedback.textContent = "Not enough fuel!";
         return;
     }
+    // Move plane
+    movePlane(button);
 
     // Mark pin as visited
     pins.forEach(pin => {
-        if (pin.dataset.destination === destinationName) {
+        if (pin.dataset.destination.replace("-", "_") === destinationName) {
             pin.classList.add("visited");
         }
     });
