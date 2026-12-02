@@ -1,3 +1,5 @@
+"use strict";
+
 let animalsRescued = 0;
 let answered = false;
 
