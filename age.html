@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoFly -Age Verification</title>
     <link rel="stylesheet" href="age.css">
 </head>
 <body>
 
-    <main class="age-box"> 
+    <div class="age-box"> 
         <h1>EcoFly</h1>
         <h2>Wildlife Mission</h2>
 
@@ -22,13 +21,15 @@
         <label for="age">Enter your age:</label>
         <input type="number" id="age" min="0" placeholder="Your age">
 
-        <button onclick="checkAge()">Continue</button>
+        <a href="game.html" class="btn-link">
+            <button onclick="checkAge()">Continue</button>
+        </a>
+
 
         <p id="message"></p>
-    </main>
+    </div>
 
     <script src="age.js"></script> 
 
 </body>
 </html>
-
