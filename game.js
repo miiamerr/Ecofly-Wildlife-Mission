@@ -5,7 +5,7 @@ let answered = false;
 
 // Wrong answer limit
 let wrongAnswer = 0;
-const MAX_WRONG_ANSWER = 6;
+const maxWrongAnswer = 6;
 
 function rescuedAnimal () {
     animalsRescued++;
@@ -49,7 +49,7 @@ const destinations = {
             D: "Getting caught in traps set by poachers for other animals"
         },
         correctAnswer: "C",
-        fuelCost: 5,
+        fuelCost: 15,
     },
 
       dr_congo: {
@@ -75,7 +75,7 @@ const destinations = {
             D: "Commercial overfishing, leading to a decline in sardines and anchovies"
         },
         correctAnswer: "D",
-        fuelCost: 5,
+        fuelCost: 10,
     },
 
      namibia: {
@@ -114,7 +114,7 @@ const destinations = {
             D: "An incurable viral disease, spread via livestock, that specifically affects giraffes."
         },
         correctAnswer: "A",
-        fuelCost: 5,
+        fuelCost: 10,
     },
 
      somalia: {
@@ -127,7 +127,7 @@ const destinations = {
             D: "Winter frosts and cold snowstorms in the mountains of the Horn of Africa."
         },
         correctAnswer: "B",
-        fuelCost: 5,
+        fuelCost: 15,
     },
 
      morocco: {
@@ -153,7 +153,7 @@ const destinations = {
             D: "Least Concern"
         },
         correctAnswer: "B",
-        fuelCost: 10,
+        fuelCost: 15,
     },
 
      zimbabwe: {
@@ -166,7 +166,7 @@ const destinations = {
             D: "Specialization exclusively in hunting large, live game, in which it loses out in competition against mammalian predators."
         },
         correctAnswer: "A",
-        fuelCost: 5,
+        fuelCost: 15,
     }
     
 };
@@ -307,7 +307,7 @@ optionButtons.forEach(button => {
             
             wrongAnswer++;
 
-            feedback.textContent = "Incorrect answer!: " + wrongAnswer + "/" + MAX_WRONG_ANSWER;
+            feedback.textContent = "Incorrect answer!: " + wrongAnswer + "/" + maxWrongAnswer;
             feedback.style.color = "red";
 
         }
@@ -317,7 +317,7 @@ optionButtons.forEach(button => {
             button.disabled = true;
         });
 
-        if (wrongAnswer >= MAX_WRONG_ANSWER) {
+        if (wrongAnswer >= maxWrongAnswer) {
 
             endMission(false);
             return; 
