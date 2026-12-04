@@ -25,8 +25,10 @@ function checkAge() {
     // Check age limit
     if (age >= 12) {
         sessionStorage.setItem("playerName", name);
-        window.location.href = "game.html";
+        window.location.href = "/game";
     } else {
         message.textContent = "You must be at least 12 years old.";
     }
 }
+
+document.getElementById("continue-btn").addEventListener("click", checkAge);
