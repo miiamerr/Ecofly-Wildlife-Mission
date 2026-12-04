@@ -1,7 +1,6 @@
-*{
+* {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     min-height: 100vh;
@@ -12,6 +11,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    
 }
 
 #missionCompleted {
@@ -84,16 +84,19 @@ h2 {
 }
 
 @media (max-width: 600px) {
-body {
-    padding: 15px;
-}
-.result-container {
-    padding: 22px;
-}
-h1 {
-    font-size: 30px;
-}
-.button {
-    flex-direction: column;
-}
+    body {
+        padding: 15px;
+    }
+
+    .result-container {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .button {
+        flex-direction: column;
+    }
 }
