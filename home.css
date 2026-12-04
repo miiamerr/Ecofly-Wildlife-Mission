@@ -21,7 +21,7 @@ body {
     padding: 45px;
     border-radius: 20px;
     background-color: white;
-    background-image: linear-gradient(rgba(255, 253, 245, 0.731), rgba(255, 253, 245, 0.731)), url("Africa.jpg");
+    background-image: linear-gradient(rgba(255, 253, 245, 0.731), rgba(255, 253, 245, 0.731)), url("/static/images/Africa.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -110,3 +110,4 @@ body {
    
     }
 }
+
