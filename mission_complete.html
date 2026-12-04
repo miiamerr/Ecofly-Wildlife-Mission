@@ -4,43 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mission Completed</title>
-    <link rel="stylesheet" href="mission_completed.css"/>
+    <link rel="stylesheet" href="/static/css/mission_complete.css"/>
+    <script src="/static/js/results.js" defer></script>
 </head>
 <body>
-    <div id="missionCompleted">
-        <div class="result-container">
+    <main>
+        <div id="missionCompleted">
+            <div class="result-container">
             
-            <h1>MISSION COMPLETED</h1>
+                <h1>MISSION COMPLETED</h1>
             
-            <p class="message">
-                Excellent job! 
-                You saved the wildlife 
-                and completed your mission.
-            </p>
+                <p class="message">
+                    Excellent job! 
+                    You saved the wildlife 
+                    and completed your mission.
+                </p>
 
-            <h2>MISSION RESULTS: </h2>
+                <h2>MISSION RESULTS: </h2>
 
-            <div class="stats">
-                <div class="stat">
-                    <strong>Fuel:</strong>
-                    <span id="fuelValue">0</span>
+                <div class="stats">
+                   <h3>Fuel: <span id="fuelValue">0</span>%</h3>
+
+                    <div class="stat">
+                    <h3>Rescued: <span id="rescuedValue">0</span>/6</h3>
+                    </div>
                 </div>
 
-                <div class="stat">
-                    <strong>Rescued:</strong>
-                    <span id="rescuedValue">0</span>
+                <div class="button">
+                    <a href="/game" class="new-game">NEW GAME</a>
+                    <a href="/" class="main-menu">MAIN MENU</a>
                 </div>
-            </div>
-
-            <div class="button">
-            <a href="game.html" class="new-game">
-                NEW GAME</a>
-            <a href="home.html" class="main-menu">
-                MAIN MENU
-            </a>
             </div>
         </div>
-    </div>
-
+    </main>
 </body>
 </html>
