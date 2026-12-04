@@ -1,3 +1,5 @@
+"use strict";
+
 function checkAge() {
     // Get input fields and message
     const nameInput = document.getElementById("name");
