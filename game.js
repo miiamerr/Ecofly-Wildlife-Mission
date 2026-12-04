@@ -1,4 +1,3 @@
-
 "use strict";
 
 let animalsRescued = 0;
@@ -19,7 +18,7 @@ const destinations = {
     madagascar: {
         difficulty: "medium",
         question: "Which of the following everyday structures is most effective at protecting the endangered fossa found in Madagascar from the wrath of local people?",
-        image: "images/fossa.jpg",
+        image: "/static/images/fossa.jpg",
         options: {
             A: "Higher fences around game plots",
             B: "Predator-proof chicken coops",
@@ -33,7 +32,7 @@ const destinations = {
     tanzania: {
         difficulty: "easy",
         question: "What is the primary reason why the black rhinoceros is critically endangered?",
-        image: "images/suippohuulisarvikuono.jpg",
+        image: "/static/images/suippohuulisarvikuono.jpg",
         options: {
             A: "Drought caused by climate change",
             B: "An increase in the number of natural predators, such as lions",
@@ -47,7 +46,7 @@ const destinations = {
     kenya: {
         difficulty: "hard",
         question: "Which of the following is NOT a significant reason why the African wild dog is endangered?",
-        image: "images/hyeenakoira.jpg",
+        image: "/static/images/hyeenakoira.jpg",
         options: {
             A: "Diseases transmitted by domestic dogs, such as distemper",
             B: "Habitat fragmentation due to agriculture",
@@ -61,7 +60,7 @@ const destinations = {
     dr_congo: {
         difficulty: "easy",
         question: "What is the primary reason why the bonobo is an endangered species?",
-        image: "images/bonobo.jpg",
+        image: "/static/images/bonobo.jpg",
         options: {
             A: "Climate change has frozen their habitats",
             B: "Poaching (for food) and the logging of rainforests",
@@ -75,7 +74,7 @@ const destinations = {
     south_africa: {
         difficulty: "medium",
         question: "What is currently a significant threat to the survival of African penguins?",
-        image: "images/afrikanpingviini.jpg",
+        image: "/static/images/afrikanpingviini.jpg",
         options: {
             A: "Large scale collection of guano (bird droppings) from breeding islands",
             B: "The annual winter freezing of the South African coast due to climate change",
@@ -89,7 +88,7 @@ const destinations = {
     namibia: {
         difficulty: "easy",
         question: "Which of the following best describes the typical defense mechanism used by the ground pangolin—found in Namibia—when it encounters a threat?",
-        image: "images/muurahaiskäpy.jpg",
+        image: "/static/images/muurahaiskäpy.jpg",
         options: {
             A: "It rolls into a tight, scaly ball to protect its soft underbelly and can lash out with its sharp tail.",
             B: "It spits a potent, skin-irritating acid at the attacker and climbs to safety in the treetops.",
@@ -103,7 +102,7 @@ const destinations = {
     ethiopia: {
         difficulty: "easy",
         question: "Which of the following is a key factor in the decline and endangerment of gelada populations in the Ethiopian Highlands?",
-        image: "images/tselada.jpg",
+        image: "/static/images/tselada.jpg",
         options: {
             A: "Intensive hunting for the ivory and exotic skin trade.",
             B: "Rising sea levels, which have submerged their low-lying coastal habitats.",
@@ -117,7 +116,7 @@ const destinations = {
     sudan: {
         difficulty: "medium",
         question: "What is a significant reason why the Nubian giraffe is currently classified as critically endangered?",
-        image: "images/nubiankirahvi.jpg",
+        image: "/static/images/nubiankirahvi.jpg",
         options: {
             A: "Habitat loss and fragmentation due to agriculture and human settlement, as well as illegal poaching.",
             B: "Climate change and the resulting prolonged droughts, which have depleted the giraffes' primary food sources.",
@@ -131,7 +130,7 @@ const destinations = {
     somalia: {
         difficulty: "hard",
         question: "What is the primary reason why the native and critically endangered Djibouti Francolin is at risk of extinction?",
-        image: "images/Djiboutinfrankoliini.jpg",
+        image: "/static/images/Djiboutinfrankoliini.jpg",
         options: {
             A: "Large-scale industrial fishing and proximity to the sea causing a food shortage.",
             B: "The loss and degradation of mountain forests due to overgrazing, the collection of firewood, and climate change.",
@@ -145,7 +144,7 @@ const destinations = {
     morocco: {
         difficulty: "medium",
         question: "What is one of the greatest threats to the survival of the Mediterranean monk seal?",
-        image: "images/munkkihylje.jpg",
+        image: "/static/images/munkkihylje.jpg",
         options: {
             A: "Starvation resulting from a loss of plankton caused by global warming.",
             B: "Escaped domestic dogs that prey on seal pups on open beaches.",
@@ -159,7 +158,7 @@ const destinations = {
     seychelles: {
         difficulty: "hard",
         question: "According to the International Union for Conservation of Nature (IUCN) Red List, what is the conservation status of the Seychelles sheath-tailed bat?",
-        image: "images/seychellinvirkkulepakko.jpg",
+        image: "/static/images/seychellinvirkkulepakko.jpg",
         options: {
             A: "Near Threatened",
             B: "Critically Endangered",
@@ -173,7 +172,7 @@ const destinations = {
     zimbabwe: {
         difficulty: "hard",
         question: "Which of the following is a key reason why the Lappet-faced Vulture is classified as critically endangered?",
-        image: "images/suomukorppikotka.jpg",
+        image: "/static/images/suomukorppikotka.jpg",
         options: {
             A: "Consumption of poisoned carcasses (e.g., poisons used to eliminate predators), poaching, and a slow reproductive rate",
             B: "An excessively rapid reproductive rate, leading to the overexploitation of nesting areas and a shortage of food",
@@ -253,7 +252,6 @@ function travelToDestination(destinationName, button) {
 
     // Decrease fuel by destination cost
     fuel -= destination.fuelCost;
-
     if (fuel < 0) {
         fuel = 0;
     }
@@ -282,7 +280,6 @@ function travelToDestination(destinationName, button) {
 
     // Display question image
     const image = document.getElementById("animal-img");
-
     if (image) {
         if (destination.image) {
             image.src = destination.image;
@@ -315,15 +312,12 @@ optionButtons.forEach(button => {
             fuel = Math.min(100, fuel + fuelDelta);
             updateFuelDisplay();
             rescuedAnimal();
-
             feedback.textContent = "Correct answer! +" + fuelDelta + "% fuel (" + animalsRescued + "/" + targetRescued + ")";
             feedback.style.color = "#2E8B57";
-
         } else {
             this.classList.add("wrong");
             fuel = Math.max(0, fuel - fuelDelta);
             updateFuelDisplay();
-
             feedback.textContent = "Incorrect answer! -" + fuelDelta + "% fuel";
             feedback.style.color = "#C93B2B";
         }
@@ -346,13 +340,37 @@ optionButtons.forEach(button => {
 });
 
 // Save game data before showing results
-function endMission(missionCompleted) {
+async function endMission(missionCompleted) {
     sessionStorage.setItem("finalFuel", fuel);
     sessionStorage.setItem("finalAnimals", animalsRescued);
 
+    // Send results to Flask API
+    try {
+        const response = await fetch("/api/results", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                playerName: sessionStorage.getItem("playerName"),
+                fuel: fuel,
+                rescued: animalsRescued,
+                missionCompleted: missionCompleted
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Results could not be saved");
+        }
+    } catch (error) {
+        console.error(error);
+        alert("Could not save game results.");
+    }
+
+    // Open result page
     if (missionCompleted) {
-        window.location.href = "mission_complete.html";
+        window.location.href = "/mission_complete";
     } else {
-        window.location.href = "mission_failed.html";
+        window.location.href = "/mission_failed";
     }
 }
