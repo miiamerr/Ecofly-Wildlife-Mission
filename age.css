@@ -1,3 +1,7 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     background-color: #F9E6A8;
     font-family: Arial, sans-serif;
@@ -5,6 +9,7 @@ body {
     text-align: center;
     margin: 0;
 }
+
 .age-box {
     background-color: white;
     max-width: 400px;
@@ -49,6 +54,7 @@ label {
     display: block;
     margin-top: 15px;
 }
+
 /* Mobile view */
 @media (max-width: 600px) {
     body {

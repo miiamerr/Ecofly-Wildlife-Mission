@@ -6,30 +6,25 @@
     <link rel="stylesheet" href="age.css">
 </head>
 <body>
+    <main>
+        <div class="age-box">
+            <h1>EcoFly</h1>
+            <h2>Wildlife Mission</h2>
 
-    <div class="age-box"> 
-        <h1>EcoFly</h1>
-        <h2>Wildlife Mission</h2>
+            <h3>Age Verification</h3>
 
-        
-        <h3>Age Verification</h3>
+            <label for="name">Enter your name:</label>
+            <input type="text" id="name" placeholder="Your name">
 
-        
-        <label for="name">Enter your name:</label>
-        <input type="text" id="name" placeholder="Your name">
+            <label for="age">Enter your age:</label>
+            <input type="number" id="age" min="0" placeholder="Your age">
 
-        <label for="age">Enter your age:</label>
-        <input type="number" id="age" min="0" placeholder="Your age">
+            <button type="button" onclick="checkAge()">Continue</button>
 
-        <a href="game.html" class="btn-link">
-            <button onclick="checkAge()">Continue</button>
-        </a>
+            <p id="message"></p>
+        </div>
 
-
-        <p id="message"></p>
-    </div>
-
-    <script src="age.js"></script> 
-
+        <script src="age.js"></script>
+    </main>
 </body>
 </html>
