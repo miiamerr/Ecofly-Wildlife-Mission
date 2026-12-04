@@ -1,33 +1,38 @@
+
 "use strict";
 
 let animalsRescued = 0;
+const targetRescued = 6;
 let answered = false;
 
-// Wrong answer limit
-let wrongAnswer = 0;
-const maxWrongAnswer = 6;
-
-function rescuedAnimal () {
+function rescuedAnimal() {
     animalsRescued++;
+}
+
+function updateFuelDisplay() {
+    fuelText.textContent = fuel + "%";
+    fuelBar.value = fuel;
 }
 
 // One question per destination with four answer options
 const destinations = {
     madagascar: {
-        question: "Which of the following everyday structures is most effective at protecting the endangered fossa found in Madagaskar from the wrath of local people?", 
+        difficulty: "medium",
+        question: "Which of the following everyday structures is most effective at protecting the endangered fossa found in Madagascar from the wrath of local people?",
         image: "images/fossa.jpg",
         options: {
             A: "Higher fences around game plots",
             B: "Predator-proof chicken coops",
             C: "Protective shelters for water buffalo",
-            D: "Netting around fruit trees"  
+            D: "Netting around fruit trees"
         },
         correctAnswer: "B",
-        fuelCost: 10,
+        fuelCost: 10
     },
 
-     tanzania: {
-        question: "What is the primary reason why the black rhinoceros is critically endangered?", 
+    tanzania: {
+        difficulty: "easy",
+        question: "What is the primary reason why the black rhinoceros is critically endangered?",
         image: "images/suippohuulisarvikuono.jpg",
         options: {
             A: "Drought caused by climate change",
@@ -36,37 +41,40 @@ const destinations = {
             D: "The species' inability to adapt to new food plants"
         },
         correctAnswer: "C",
-        fuelCost: 5,
+        fuelCost: 5
     },
-    
-      kenya: {
-        question: "Which of the following is NOT a significant reason why the African wild dog is endangered?", 
+
+    kenya: {
+        difficulty: "hard",
+        question: "Which of the following is NOT a significant reason why the African wild dog is endangered?",
         image: "images/hyeenakoira.jpg",
         options: {
             A: "Diseases transmitted by domestic dogs, such as distemper",
-            B: "Habitat fragmantation due to agriculture",
+            B: "Habitat fragmentation due to agriculture",
             C: "Hunting for their valuable fur",
             D: "Getting caught in traps set by poachers for other animals"
         },
         correctAnswer: "C",
-        fuelCost: 15,
+        fuelCost: 15
     },
 
-      dr_congo: {
-        question: "What is the primary reason why the bonobo is an endangered species?", 
+    dr_congo: {
+        difficulty: "easy",
+        question: "What is the primary reason why the bonobo is an endangered species?",
         image: "images/bonobo.jpg",
         options: {
             A: "Climate change has frozen their habitats",
             B: "Poaching (for food) and the logging of rainforests",
-            C: "Their natural predator, the leopard, has increased in number expolosively",
+            C: "Their natural predator, the leopard, has increased in number explosively",
             D: "They are unable to reproduce in the wild without human help"
         },
         correctAnswer: "B",
-        fuelCost: 5,
+        fuelCost: 5
     },
 
-      south_africa: {
-        question: "What is currently a significant threat to the survival of African penguins?", 
+    south_africa: {
+        difficulty: "medium",
+        question: "What is currently a significant threat to the survival of African penguins?",
         image: "images/afrikanpingviini.jpg",
         options: {
             A: "Large scale collection of guano (bird droppings) from breeding islands",
@@ -75,11 +83,12 @@ const destinations = {
             D: "Commercial overfishing, leading to a decline in sardines and anchovies"
         },
         correctAnswer: "D",
-        fuelCost: 10,
+        fuelCost: 10
     },
 
-     namibia: {
-        question: "Which of the following best describes the typical defense mechanism used by the ground pangolin—found in Namibia—when it encounters a threat?", 
+    namibia: {
+        difficulty: "easy",
+        question: "Which of the following best describes the typical defense mechanism used by the ground pangolin—found in Namibia—when it encounters a threat?",
         image: "images/muurahaiskäpy.jpg",
         options: {
             A: "It rolls into a tight, scaly ball to protect its soft underbelly and can lash out with its sharp tail.",
@@ -88,11 +97,12 @@ const destinations = {
             D: "It stands tall on its hind legs and lets out a low-frequency roar to scare off a predator."
         },
         correctAnswer: "A",
-        fuelCost: 5,
+        fuelCost: 5
     },
 
-     ethiopia: {
-        question: "Which of the following is a key factor in the decline and endangerment of gelada populations in the Ethiopian Highlands?", 
+    ethiopia: {
+        difficulty: "easy",
+        question: "Which of the following is a key factor in the decline and endangerment of gelada populations in the Ethiopian Highlands?",
         image: "images/tselada.jpg",
         options: {
             A: "Intensive hunting for the ivory and exotic skin trade.",
@@ -101,24 +111,26 @@ const destinations = {
             D: "The species' inability to adapt to cool mountain climates as temperatures drop."
         },
         correctAnswer: "C",
-        fuelCost: 5,
+        fuelCost: 5
     },
 
-     sudan: {
-        question: "What is a significant reason why the Nubian giraffe is currently classified as critically endangered?", 
+    sudan: {
+        difficulty: "medium",
+        question: "What is a significant reason why the Nubian giraffe is currently classified as critically endangered?",
         image: "images/nubiankirahvi.jpg",
         options: {
             A: "Habitat loss and fragmentation due to agriculture and human settlement, as well as illegal poaching.",
             B: "Climate change and the resulting prolonged droughts, which have depleted the giraffes' primary food sources.",
-            C: " An uncontrolled, explosive increase in the populations of natural predators, such as lions and leopards.",
+            C: "An uncontrolled, explosive increase in the populations of natural predators, such as lions and leopards.",
             D: "An incurable viral disease, spread via livestock, that specifically affects giraffes."
         },
         correctAnswer: "A",
-        fuelCost: 10,
+        fuelCost: 10
     },
 
-     somalia: {
-        question: "What is the primary reason why the native and critically endangered Djibouti Francolin is at risk of extinction?", 
+    somalia: {
+        difficulty: "hard",
+        question: "What is the primary reason why the native and critically endangered Djibouti Francolin is at risk of extinction?",
         image: "images/Djiboutinfrankoliini.jpg",
         options: {
             A: "Large-scale industrial fishing and proximity to the sea causing a food shortage.",
@@ -127,11 +139,12 @@ const destinations = {
             D: "Winter frosts and cold snowstorms in the mountains of the Horn of Africa."
         },
         correctAnswer: "B",
-        fuelCost: 15,
+        fuelCost: 15
     },
 
-     morocco: {
-        question: "What is one of the greatest threats to the survival of the Mediterranean monk seal?", 
+    morocco: {
+        difficulty: "medium",
+        question: "What is one of the greatest threats to the survival of the Mediterranean monk seal?",
         image: "images/munkkihylje.jpg",
         options: {
             A: "Starvation resulting from a loss of plankton caused by global warming.",
@@ -140,24 +153,26 @@ const destinations = {
             D: "Competition for food with new whale species that have spread into the Mediterranean Sea via the Suez Canal."
         },
         correctAnswer: "C",
-        fuelCost: 10,
+        fuelCost: 10
     },
 
-     seychelles: {
-        question: "According to the International Union for Conservation of Nature (IUCN) Red List, what is the conservation status of the Seychelles sheath-tailed bat?", 
+    seychelles: {
+        difficulty: "hard",
+        question: "According to the International Union for Conservation of Nature (IUCN) Red List, what is the conservation status of the Seychelles sheath-tailed bat?",
         image: "images/seychellinvirkkulepakko.jpg",
         options: {
-            A: "Near Thretened",
+            A: "Near Threatened",
             B: "Critically Endangered",
             C: "Vulnerable",
             D: "Least Concern"
         },
         correctAnswer: "B",
-        fuelCost: 15,
+        fuelCost: 15
     },
 
-     zimbabwe: {
-        question: "Which of the following is a key reason why the Lappet-faced Vulture is classified as critically endangered?", 
+    zimbabwe: {
+        difficulty: "hard",
+        question: "Which of the following is a key reason why the Lappet-faced Vulture is classified as critically endangered?",
         image: "images/suomukorppikotka.jpg",
         options: {
             A: "Consumption of poisoned carcasses (e.g., poisons used to eliminate predators), poaching, and a slow reproductive rate",
@@ -166,9 +181,8 @@ const destinations = {
             D: "Specialization exclusively in hunting large, live game, in which it loses out in competition against mammalian predators."
         },
         correctAnswer: "A",
-        fuelCost: 15,
+        fuelCost: 15
     }
-    
 };
 
 // Get HTML elements
@@ -184,22 +198,23 @@ let fuel = 100;
 let currentDestination = null;
 let visitedDestinations = [];
 
+function resetOptionButtons() {
+    optionButtons.forEach(button => {
+        button.classList.remove("correct", "wrong");
+        button.disabled = false;
+    });
+}
+
 // Click map pins
 pins.forEach(pin => {
-
-    pin.addEventListener("click", function() {
-
+    pin.addEventListener("click", function () {
         const destinationName = this.dataset.destination.replace("-", "_");
-        console.log("Selected destinations:",destinationName);
+        console.log("Selected destination:", destinationName);
         travelToDestination(destinationName, pin);
-
     });
-
 });
 
-
 function travelToDestination(destinationName, button) {
-
     const destination = destinations[destinationName];
 
     if (!destination) {
@@ -209,17 +224,22 @@ function travelToDestination(destinationName, button) {
 
     // Check if already visited
     if (visitedDestinations.includes(destinationName)) {
-        feedback.textContent = "You have already visited this destination";
+        feedback.textContent = "You have already visited this destination.";
+        feedback.style.color = "#4D2A00";
         return;
     }
 
     // Check fuel
     if (fuel < destination.fuelCost) {
         feedback.textContent = "Not enough fuel!";
+        feedback.style.color = "#C93B2B";
         return;
     }
+
     // Move plane
-    movePlane(button);
+    if (typeof movePlane === "function") {
+        movePlane(button);
+    }
 
     // Mark pin as visited
     pins.forEach(pin => {
@@ -231,12 +251,15 @@ function travelToDestination(destinationName, button) {
     // Mark destination as visited
     visitedDestinations.push(destinationName);
 
-    // Decrease fuel
+    // Decrease fuel by destination cost
     fuel -= destination.fuelCost;
 
+    if (fuel < 0) {
+        fuel = 0;
+    }
+
     // Update fuel display
-    fuelText.textContent = fuel + "%";
-    fuelBar.value = fuel;
+    updateFuelDisplay();
 
     if (fuel <= 0) {
         endMission(false);
@@ -246,11 +269,13 @@ function travelToDestination(destinationName, button) {
     // Save destination
     currentDestination = destination;
 
-    // Allows one answer per question
+    // Allow one answer per question and reset previous button states
     answered = false;
+    resetOptionButtons();
 
     // Clear feedback
     feedback.textContent = "";
+    feedback.style.color = "#4D2A00";
 
     // Display question
     questionElement.textContent = destination.question;
@@ -258,100 +283,76 @@ function travelToDestination(destinationName, button) {
     // Display question image
     const image = document.getElementById("animal-img");
 
-    if (destination.image) {
-        image.src = destination.image;
-        image.style.display = "block";
-    } else {
-        image.style.display = "none";
-    }   
+    if (image) {
+        if (destination.image) {
+            image.src = destination.image;
+            image.style.display = "block";
+        } else {
+            image.style.display = "none";
+        }
+    }
 
     // Display answers
-    optionButtons.forEach(button => {
-
-        const choice = button.dataset.choice;
-
-        button.textContent =
-            choice + ": " + destination.options[choice];
-
-        button.disabled = false;
-
+    optionButtons.forEach(optionBtn => {
+        const choice = optionBtn.dataset.choice;
+        optionBtn.textContent = choice + ": " + destination.options[choice];
     });
-
 }
 
 // Check answer
 optionButtons.forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        if (answered) {
+    button.addEventListener("click", function () {
+        if (answered || !currentDestination) {
             return;
         }
 
-        if (!currentDestination) {
-            return;
-        }
         answered = true;
-
         const selectedAnswer = this.dataset.choice;
+        const fuelDelta = currentDestination.fuelCost;
 
         if (selectedAnswer === currentDestination.correctAnswer) {
-
-            feedback.textContent = "Correct answer!";
-            feedback.style.color = "green";
-
-            // Rescue one animal
+            this.classList.add("correct");
+            fuel = Math.min(100, fuel + fuelDelta);
+            updateFuelDisplay();
             rescuedAnimal();
 
+            feedback.textContent = "Correct answer! +" + fuelDelta + "% fuel (" + animalsRescued + "/" + targetRescued + ")";
+            feedback.style.color = "#2E8B57";
+
         } else {
-            
-            wrongAnswer++;
+            this.classList.add("wrong");
+            fuel = Math.max(0, fuel - fuelDelta);
+            updateFuelDisplay();
 
-            feedback.textContent = "Incorrect answer!: " + wrongAnswer + "/" + maxWrongAnswer;
-            feedback.style.color = "red";
-
+            feedback.textContent = "Incorrect answer! -" + fuelDelta + "% fuel";
+            feedback.style.color = "#C93B2B";
         }
 
         // Disable all answer buttons
-        optionButtons.forEach(button => {
-            button.disabled = true;
+        optionButtons.forEach(btn => {
+            btn.disabled = true;
         });
 
-        if (wrongAnswer >= maxWrongAnswer) {
-
+        if (fuel <= 0) {
             endMission(false);
-            return; 
+            return;
+        }
 
-        } 
-        if (animalsRescued >= 6) {
-            
+        if (animalsRescued >= targetRescued) {
             endMission(true);
             return;
         }
-
-        if (fuel <= 0) {
-
-            endMission(false);
-            return;
-        }
-
-});
-
+    });
 });
 
 // Save game data before showing results
 function endMission(missionCompleted) {
-
     sessionStorage.setItem("finalFuel", fuel);
     sessionStorage.setItem("finalAnimals", animalsRescued);
 
     if (missionCompleted) {
-
-    window.location.href = "/mission_complete";
-
-} else {
-
-    window.location.href = "/mission_failed.html";
-
-}
+        window.location.href = "mission_complete.html";
+    } else {
+        window.location.href = "mission_failed.html";
+    }
 }
