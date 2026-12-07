@@ -1,5 +1,4 @@
-
- # EcoFly Wildlife Mission
+# EcoFly Wildlife Mission
 
 The game is built using HTML, CSS, JavaScript and Python Flask. The API is used to save game results on the server.
 
