@@ -17,7 +17,7 @@ function updateFuelDisplay() {
 const destinations = {
     madagascar: {
         difficulty: "medium",
-        question: "Which of the following everyday structures is most effective at protecting the endangered fossa found in Madagascar from the wrath of local people?",
+        question: "Which of the following structures could help reduce conflicts between humans and fossas in Madagascar?",
         image: "/static/images/fossa.jpg",
         options: {
             A: "Higher fences around game plots",
@@ -101,7 +101,7 @@ const destinations = {
 
     ethiopia: {
         difficulty: "easy",
-        question: "Which of the following is a key factor in the decline and endangerment of gelada populations in the Ethiopian Highlands?",
+        question: "Which of the following is a key threat to gelada populations in the Ethiopian Highlands?",
         image: "/static/images/tselada.jpg",
         options: {
             A: "Intensive hunting for the ivory and exotic skin trade.",
@@ -129,13 +129,13 @@ const destinations = {
 
     somalia: {
         difficulty: "hard",
-        question: "What is the primary reason why the native and critically endangered Djibouti Francolin is at risk of extinction?",
-        image: "/static/images/Djiboutinfrankoliini.jpg",
+        question: "Which of the following is a major threat to the survival of the critically endangered hirola?",
+        image: "/static/images/hirola.jpg",
         options: {
-            A: "Large-scale industrial fishing and proximity to the sea causing a food shortage.",
-            B: "The loss and degradation of mountain forests due to overgrazing, the collection of firewood, and climate change.",
-            C: "Excessive expansion of its range, leading to competition with other species.",
-            D: "Winter frosts and cold snowstorms in the mountains of the Horn of Africa."
+            A: "Rising sea levels flooding its ocean habitat.",
+            B: "Habitat loss, disease, and competition with livestock.",
+            C: "An excessively rapid increase in its population.",
+            D: "Extreme winter snowstorms."
         },
         correctAnswer: "B",
         fuelCost: 15
@@ -171,7 +171,7 @@ const destinations = {
 
     zimbabwe: {
         difficulty: "hard",
-        question: "Which of the following is a key reason why the Lappet-faced Vulture is classified as critically endangered?",
+        question: "Which of the following is a key reason why the Lappet-faced Vulture is classified as endangered?",
         image: "/static/images/suomukorppikotka.jpg",
         options: {
             A: "Consumption of poisoned carcasses (e.g., poisons used to eliminate predators), poaching, and a slow reproductive rate",
@@ -204,6 +204,15 @@ function resetOptionButtons() {
     });
 }
 
+// Check if there are any reachable unvisited destinations
+function hasAvailableDestination() {
+    return Object.keys(destinations).some(name => {
+        return !visitedDestinations.includes(name) &&
+            fuel >= destinations[name].fuelCost;
+    });
+}
+
+
 // Click map pins
 pins.forEach(pin => {
     pin.addEventListener("click", function () {
@@ -215,6 +224,13 @@ pins.forEach(pin => {
 
 function travelToDestination(destinationName, button) {
     const destination = destinations[destinationName];
+
+    // Check if the current question has been answered
+    if (currentDestination && !answered) {
+        feedback.textContent = "Please answer the current question first.";
+        feedback.style.color = "#C93B2B";
+        return;
+    }
 
     if (!destination) {
         console.error("Destination not found:", destinationName);
@@ -258,11 +274,6 @@ function travelToDestination(destinationName, button) {
 
     // Update fuel display
     updateFuelDisplay();
-
-    if (fuel <= 0) {
-        endMission(false);
-        return;
-    }
 
     // Save destination
     currentDestination = destination;
@@ -327,13 +338,27 @@ optionButtons.forEach(button => {
             btn.disabled = true;
         });
 
+
+        // Check if fuel has run out
         if (fuel <= 0) {
             endMission(false);
             return;
         }
-
+        // Check if the mission is completed
         if (animalsRescued >= targetRescued) {
             endMission(true);
+            return;
+        }
+
+        // Check if all destinations have been visited
+        if (visitedDestinations.length === Object.keys(destinations).length) {
+            endMission(false);
+            return;
+        }
+
+        // Check if fuel is enough to reach another destination
+        if (!hasAvailableDestination()) {
+            endMission(false);
             return;
         }
     });
@@ -341,6 +366,12 @@ optionButtons.forEach(button => {
 
 // Save game data before showing results
 async function endMission(missionCompleted) {
+       
+    // Disable map pins
+    pins.forEach(pin => {
+        pin.disabled = true;
+    });
+
     sessionStorage.setItem("finalFuel", fuel);
     sessionStorage.setItem("finalAnimals", animalsRescued);
 
