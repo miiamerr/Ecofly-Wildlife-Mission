@@ -8,6 +8,10 @@ The player wins the game by rescuing six out of twelve animals while managing fu
 
 The game promotes awareness of wildlife conservation and aligns with the United Nations Sustainable Development Goal 15: Life on Land.
 
+## Game demo
+
+https://ecofly-wildlife-mission.onrender.com
+
 ## Structure
 
 ```text
